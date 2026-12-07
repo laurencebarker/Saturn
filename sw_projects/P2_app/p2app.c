@@ -66,7 +66,7 @@
 #include "frontpanelhandler.h"
 #include "GanymedePAControl.h"
 
-#define P2APPVERSION 46
+#define P2APPVERSION 47
 #define FWREQUIREDMAJORVERSION 1                  // major version that is required. Only altered if programming interface changes. 
 //
 // the Firmware version is a protection to make sure that if a p2app update is required by the new firmware,
@@ -74,6 +74,8 @@
 //
 //------------------------------------------------------------------------------------------
 // VERSION History
+// V48, 7/12/2026.   Puresignal feedback level now set to be PCB version specific: 2.3dB higher o/p for V3 Saturn PCB
+// V47, 20/7/2026.   added puresignal feedback level setting so that SetPk() in Thetis doesn't need to be PCB version specific
 // V46, 29/4/2026.   reduced PA drive level for V3 H/W to same as V2 H/W so that puresignal works OK
 // V45, 16/3/2026.   encodes max ADC1, ADC2 sample in the message period into the high priority status message.
 // V44, 31/01/2026.  Support for Thetis "push" CAT commands for Ganymede, g2v2 indicators & Aries instead of polling
@@ -160,8 +162,10 @@ bool InterleavedDDCDebugMode = false;       // true if interleaved DDC for debug
 #define VCONSTTXAMPLSCALEFACTOR_13 0x0002000  // 18 bit scale value - set to 1/32 of full scale FWV13+
 #define VCONSTTXAMPLSCALEFACTOR_17 0x0002000  // 18 bit scale value - set to 1/32 of full scale FWV17+
 //#define VCONSTTXAMPLSCALEFACTOR_17 0x0002800  // 18 bit scale value - set to 1/32 of full scale FWV17+
-//#define VCONSTTXAMPLSCALEFACTOR_PCBV3 0x0002A00  // 18 bit scale value - set to 1/32 of full scale for PCB V3
-#define VCONSTTXAMPLSCALEFACTOR_PCBV3 0x0002000  // 18 bit scale value - set to 1/32 of full scale for PCB V3
+#define VCONSTTXAMPLSCALEFACTOR_PCBV3 0x0002A00  // 18 bit scale value - set to 1/32 of full scale for PCB V3
+//#define VCONSTTXAMPLSCALEFACTOR_PCBV3 0x0002000  // 18 bit scale value - set to 1/32 of full scale for PCB V3
+#define VCONSTPSFBSCALE_PCBV2 0xFFFF        // PCB V2: full ampl feedback to puresignal
+#define VCONSTPSFBSCALE_PCBV3 0xC30B        // PCB V3: reduced ampl feedback to puresignal to reflect higher TX level
 
 struct ThreadSocketData SocketData[VPORTTABLESIZE] =
 {
@@ -495,10 +499,12 @@ int main(int argc, char *argv[])
       SetTXAmplitudeScaling(VCONSTTXAMPLSCALEFACTOR_13);
     else
       SetTXAmplitudeScaling(VCONSTTXAMPLSCALEFACTOR_17);
+    SetTXFBScaling(VCONSTPSFBSCALE_PCBV2);
   }
   else
   {
     SetTXAmplitudeScaling(VCONSTTXAMPLSCALEFACTOR_PCBV3);
+    SetTXFBScaling(VCONSTPSFBSCALE_PCBV3);
   }  
 
 

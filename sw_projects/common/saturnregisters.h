@@ -98,6 +98,7 @@ typedef enum
 #define VADDRRXTESTDDSREG 0x1008
 #define VADDRDDCRATES 0x100C
 #define VADDRDDCINSEL 0x1010
+#define VADDRTXFBAMPLREG 0x1014
 #define VADDRKEYERCONFIGREG 0x2000
 #define VADDRCODECCONFIGREG 0x2004
 #define VADDRTXCONFIGREG 0x2008
@@ -834,6 +835,14 @@ void CodecInitialise(uint16_t PCBVersion);
 // sets the overall TX amplitude. This is normally set to a constant determined during development.
 //
 void SetTXAmplitudeScaling (unsigned int Amplitude);
+
+
+//
+// SetTXFBScaling (unsigned int Amplitude)
+// sets the TX apuresignal feedback mplitude. This is normally set to a constant determined during development.
+// this is only used in FPGA V28+, but safe to set in any version.
+//
+void SetTXFBScaling (unsigned int Amplitude);
 
 
 //

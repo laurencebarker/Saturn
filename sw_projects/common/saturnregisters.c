@@ -116,6 +116,7 @@ bool GCWEnabled;                                    // true if CW mode
 bool GBreakinEnabled;                               // true if break-in is enabled
 unsigned int GUserOutputBits;                       // P2. Not yet implermented.
 unsigned int GTXAmplScaleFactor;                    // values multipled into TX output after DUC
+unsigned int GTXFBAmplScaleFactor;                  // value multipled into TX PS feedback output after DUC
 bool GTXAlwaysEnabled;                              // true if TX samples always enabled (for test)
 bool GTXIQInterleaved;                              // true if IQ is interleaved, for EER mode
 bool GTXDUCMuxActive;                               // true if I/Q mux is enabled to transfer data
@@ -2533,6 +2534,18 @@ void SetTXAmplitudeScaling (unsigned int Amplitude)
     Register |= ((Amplitude & 0x3FFFF) << VTXCONFIGSCALEBIT);   // add new bits
     TXConfigRegValue = Register;                                // store it back
     RegisterWrite(VADDRTXCONFIGREG, Register);                  // and write to it
+}
+
+
+//
+// SetTXFBScaling (unsigned int Amplitude)
+// sets the TX apuresignal feedback mplitude. This is normally set to a constant determined during development.
+// this is only used in FPGA V28+, but safe to set in any version.
+//
+void SetTXFBScaling (unsigned int Amplitude)
+{
+    GTXFBAmplScaleFactor = Amplitude;                           // save value
+    RegisterWrite(VADDRTXFBAMPLREG, Amplitude);                  // and write to it
 }
 
 
