@@ -11,15 +11,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="1,217,891.341 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,218,278.342 ns"></ZoomEndTime>
-      <Cursor1Time time="1,218,051.081 ns"></Cursor1Time>
+      <ZoomStartTime time="460,082.282 ns"></ZoomStartTime>
+      <ZoomEndTime time="460,653.028 ns"></ZoomEndTime>
+      <Cursor1Time time="460,557.903 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="323"></NameColumnWidth>
-      <ValueColumnWidth column_width="67"></ValueColumnWidth>
+      <NameColumnWidth column_width="320"></NameColumnWidth>
+      <ValueColumnWidth column_width="58"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="3" />
+   <WVObjectSize size="5" />
    <wave_markers>
       <marker time="1751991916" label="" />
       <marker time="1672793433" label="" />
@@ -42,5 +42,14 @@
    <wvobject fp_name="/tx_duc_tb/UUT/TXConfig_1" type="array">
       <obj_property name="ElementShortName">TXConfig_1[31:0]</obj_property>
       <obj_property name="ObjectShortName">TXConfig_1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tx_duc_tb/RXpeakamplreg" type="array">
+      <obj_property name="ElementShortName">RXpeakamplreg[15:0]</obj_property>
+      <obj_property name="ObjectShortName">RXpeakamplreg[15:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tx_duc_tb/RXfbampl" type="array">
+      <obj_property name="ElementShortName">RXfbampl[15:0]</obj_property>
+      <obj_property name="ObjectShortName">RXfbampl[15:0]</obj_property>
    </wvobject>
 </wave_config>

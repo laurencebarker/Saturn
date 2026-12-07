@@ -339,7 +339,8 @@
         "xlconstant_3": "",
         "AXI_FIFO_overflow_re_0": "",
         "AXI_FIFO_overflow_re_1": "",
-        "xlconstant_1": ""
+        "xlconstant_1": "",
+        "xlslice_0": ""
       },
       "Transmitter": {
         "IQ_Modulation_Select": "",
@@ -8663,7 +8664,7 @@
             "inst_hier_path": "PCIe/xlconstant_swversion",
             "parameters": {
               "CONST_VAL": {
-                "value": "27"
+                "value": "28"
               },
               "CONST_WIDTH": {
                 "value": "16"
@@ -14050,6 +14051,11 @@
           },
           "overflow2": {
             "direction": "I"
+          },
+          "TXFBAmpl": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
           }
         },
         "components": {
@@ -24350,6 +24356,17 @@
                 "value": "16"
               }
             }
+          },
+          "xlslice_0": {
+            "vlnv": "xilinx.com:ip:xlslice:1.0",
+            "xci_name": "saturn_top_xlslice_0_16",
+            "xci_path": "ip\\saturn_top_xlslice_0_16\\saturn_top_xlslice_0_16.xci",
+            "inst_hier_path": "Receiver/xlslice_0",
+            "parameters": {
+              "DIN_FROM": {
+                "value": "15"
+              }
+            }
           }
         },
         "interface_nets": {
@@ -24501,6 +24518,12 @@
             "ports": [
               "AXIL_ConfigReg_256_RX_1/config_reg3",
               "AXIS_DDC_Multiplexer_0/DDCconfig"
+            ]
+          },
+          "AXIL_ConfigReg_256_RX_1_config_reg5": {
+            "ports": [
+              "AXIL_ConfigReg_256_RX_1/config_reg5",
+              "xlslice_0/Din"
             ]
           },
           "Byteswap_1": {
@@ -24765,6 +24788,12 @@
               "AXI_FIFO_overflow_re_1/overflow16"
             ]
           },
+          "xlslice_0_Dout": {
+            "ports": [
+              "xlslice_0/Dout",
+              "TXFBAmpl"
+            ]
+          },
           "xlslice_10rate_Dout": {
             "ports": [
               "xlslice_10rate/Dout",
@@ -24937,6 +24966,11 @@
           "HPF_SEL2": {
             "direction": "O",
             "left": "0",
+            "right": "0"
+          },
+          "TXRXFBampl": {
+            "direction": "I",
+            "left": "15",
             "right": "0"
           }
         },
@@ -25876,6 +25910,11 @@
                     "value_src": "ip_prop"
                   }
                 }
+              },
+              "RXfbampl": {
+                "direction": "I",
+                "left": "15",
+                "right": "0"
               }
             },
             "post_compiled_compname": "TX_DUC_inst_0",
@@ -25883,7 +25922,7 @@
             "variant_info": {
               "TX_DUC.bd": {
                 "scoped_diagram": "TX_DUC_inst_0.bd",
-                "design_checksum": "0x2ED9A6BC",
+                "design_checksum": "0x267C5999",
                 "ref_name": "TX_DUC",
                 "ref_subinst_path": "saturn_top_TX_DUC_0",
                 "ref_type": "Block Design",
@@ -26962,6 +27001,12 @@
               "xlslice_reset/Din",
               "xlslice_wdogoverride/Din",
               "xlslice_HPFSelect/Din"
+            ]
+          },
+          "TXRXFBampl_1": {
+            "ports": [
+              "TXRXFBampl",
+              "TX_DUC_0/RXfbampl"
             ]
           },
           "TXStrobe_1": {
@@ -29801,6 +29846,12 @@
         "ports": [
           "PCIe/DDCFIFORstn",
           "FIFO_Interfaces/RX_FIFO_aresetn"
+        ]
+      },
+      "Receiver_TXFBAmpl": {
+        "ports": [
+          "Receiver/TXFBAmpl",
+          "Transmitter/TXRXFBampl"
         ]
       },
       "SPI_0_Rx_load_strobe": {

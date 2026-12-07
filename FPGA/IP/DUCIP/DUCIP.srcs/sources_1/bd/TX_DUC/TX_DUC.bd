@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC100900498265858",
+      "boundary_crc": "0x2113DBEACBBCB768",
       "device": "xc7a200tfbg676-2",
       "gen_directory": "../../../../DUCIP.gen/sources_1/bd/TX_DUC",
       "name": "TX_DUC",
@@ -32,7 +32,8 @@
       "xlconcat_0": "",
       "mult_gen_0": "",
       "dds_compiler_0": "",
-      "axis_constant_0": ""
+      "axis_constant_0": "",
+      "mult_gen_1": ""
     },
     "interface_ports": {
       "S_AXIS": {
@@ -186,6 +187,11 @@
             "value_src": "ip_prop"
           }
         }
+      },
+      "RXfbampl": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
       }
     },
     "components": {
@@ -1268,6 +1274,41 @@
             "right": "0"
           }
         }
+      },
+      "mult_gen_1": {
+        "vlnv": "xilinx.com:ip:mult_gen:12.0",
+        "xci_name": "TX_DUC_mult_gen_0_1",
+        "xci_path": "ip\\TX_DUC_mult_gen_0_1\\TX_DUC_mult_gen_0_1.xci",
+        "inst_hier_path": "mult_gen_1",
+        "parameters": {
+          "Multiplier_Construction": {
+            "value": "Use_Mults"
+          },
+          "OutputWidthHigh": {
+            "value": "31"
+          },
+          "OutputWidthLow": {
+            "value": "16"
+          },
+          "PipeStages": {
+            "value": "4"
+          },
+          "PortAType": {
+            "value": "Signed"
+          },
+          "PortAWidth": {
+            "value": "16"
+          },
+          "PortBType": {
+            "value": "Unsigned"
+          },
+          "PortBWidth": {
+            "value": "16"
+          },
+          "Use_Custom_Output_Width": {
+            "value": "true"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -1382,7 +1423,14 @@
           "LFSR_Random_Number_G_0/aclk",
           "mult_gen_0/CLK",
           "axis_constant_0/aclk",
-          "dds_compiler_0/aclk"
+          "dds_compiler_0/aclk",
+          "mult_gen_1/CLK"
+        ]
+      },
+      "RXfbampl_1": {
+        "ports": [
+          "RXfbampl",
+          "mult_gen_1/B"
         ]
       },
       "TXConfig_1": {
@@ -1412,9 +1460,15 @@
       "mult_gen_0_P": {
         "ports": [
           "mult_gen_0/P",
-          "D_register_2/din",
           "regmux_2_1_0/din1",
-          "xlconcat_0/In1"
+          "xlconcat_0/In1",
+          "mult_gen_1/A"
+        ]
+      },
+      "mult_gen_1_P": {
+        "ports": [
+          "mult_gen_1/P",
+          "D_register_2/din"
         ]
       },
       "regmux_2_1_0_dout": {
